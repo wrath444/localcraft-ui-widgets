@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Roofing Cost &amp; Financing Estimator — CodePen Demo</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f4f1ea; color: #18181b; display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+    .card { max-width: 460px; width: 100%; background: #fff; border: 1px solid #d4cfc3; border-radius: 10px; padding: 24px; box-shadow: 0 12px 30px rgba(24, 24, 27, 0.08); }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #c2410c; }
+    h1 { font-size: 1.35rem; margin: 6px 0 14px; }
+    .row { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; margin-top: 10px; }
+    input[type="range"] { width: 100%; margin: 8px 0 12px; accent-color: #ea580c; }
+    select { width: 100%; padding: 10px; border: 1px solid #d4d4d8; border-radius: 6px; font-size: 0.92rem; }
+    .box { margin-top: 16px; background: #18181b; color: #fff; border-radius: 8px; padding: 16px; }
+    .amount { font-size: 1.65rem; font-weight: 800; color: #fb923c; margin: 4px 0; }
+    .monthly { font-size: 0.85rem; color: #e4e4e7; margin: 0; }
+    .prefill { margin-top: 10px; font-size: 0.76rem; color: #a1a1aa; font-family: ui-monospace, monospace; word-break: break-all; }
+    .cta { display: inline-block; margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: #c2410c; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">Free Vanilla JS Component · LocalCraft UI</div>
+    <h1>Instant Roof Estimate &amp; Pre-Fill Slider</h1>
+    <div class="row">
+      <label for="sqft">Approximate roof area</label>
+      <span id="sqft-label">2,200 sq. ft.</span>
+    </div>
+    <input id="sqft" type="range" min="1200" max="4500" step="100" value="2200" />
+    <label for="mat" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:4px;">Roofing Material</label>
+    <select id="mat">
+      <option value="shingle">Class-4 Impact Architectural Shingle</option>
+      <option value="metal">24-Gauge Standing Seam Metal</option>
+      <option value="synthetic">Composite Slate / Shake Tile</option>
+    </select>
+    <div class="box">
+      <div style="font-size:0.75rem;color:#a1a1aa;">Turnkey Installation Range</div>
+      <div class="amount" id="cost">$12,100 – $16,000</div>
+      <p class="monthly" id="monthly">Est. ~$234/mo w/ 60-mo financing</p>
+      <div class="prefill" id="query">Prefill CTA -> contact.html?material=Class-4%20Impact%20Architectural%20Shingle&amp;sqft=2200</div>
+    </div>
+    <a class="cta" href="https://localcraftui.com/roofing-website-template?utm_source=github&utm_medium=widget" target="_blank" rel="noopener">See the full Hybrid 3D SummitRidge template -&gt;</a>
+  </div>
+  <script>
+    const RATES = {
+      shingle: { name: "Class-4 Impact Architectural Shingle", low: 5.5, high: 7.25 },
+      metal: { name: "24-Gauge Standing Seam Metal", low: 11.5, high: 15.0 },
+      synthetic: { name: "Composite Slate / Shake Tile", low: 13.0, high: 17.5 }
+    };
+    const sqftEl = document.getElementById("sqft");
+    const matEl = document.getElementById("mat");
+    const labelEl = document.getElementById("sqft-label");
+    const costEl = document.getElementById("cost");
+    const monthlyEl = document.getElementById("monthly");
+    const queryEl = document.getElementById("query");
+    function update() {
+      const s = Number(sqftEl.value) || 2200;
+      const m = RATES[matEl.value] || RATES.shingle;
+      const low = Math.round((s * m.low) / 100) * 100;
+      const high = Math.round((s * m.high) / 100) * 100;
+      const mo = Math.round((low + high) / 2 / 60);
+      labelEl.textContent = s.toLocaleString() + " sq. ft.";
+      costEl.textContent = "$" + low.toLocaleString() + " – $" + high.toLocaleString();
+      monthlyEl.textContent = "Est. ~$" + mo + "/mo w/ 60-mo financing";
+      queryEl.textContent = "Prefill CTA -> contact.html?material=" + encodeURIComponent(m.name) + "&sqft=" + s;
+    }
+    sqftEl.addEventListener("input", update);
+    matEl.addEventListener("change", update);
+  </script>
+</body>
+</html>

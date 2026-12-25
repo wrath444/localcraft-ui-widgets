@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Dental PPO vs. Membership Plan Switcher — CodePen Demo</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #fbf3e2; color: #1c2420; display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+    .card { max-width: 480px; width: 100%; background: #fff; border: 1px solid #d9cfb8; border-radius: 12px; padding: 26px; box-shadow: 0 12px 30px rgba(28, 36, 32, 0.08); }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #284b3e; }
+    h1 { font-size: 1.35rem; margin: 6px 0 6px; }
+    .sub { font-size: 0.88rem; color: #526058; margin: 0 0 16px; }
+    .toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .toggle button { padding: 11px 12px; border-radius: 8px; border: 1px solid #284b3e; background: #fff; color: #284b3e; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: 0.15s ease; }
+    .toggle button[aria-pressed="true"] { background: #284b3e; color: #fbf3e2; }
+    .panel { margin-top: 16px; background: #f4efe3; border: 1px solid #e2d9c5; border-radius: 10px; padding: 18px; }
+    .panel h2 { margin: 0 0 8px; font-size: 1.05rem; color: #1c2420; }
+    .panel p { margin: 0; font-size: 0.88rem; line-height: 1.5; color: #39443e; }
+    .badge { display: inline-block; margin-top: 12px; padding: 5px 10px; border-radius: 999px; background: #284b3e; color: #fbf3e2; font-size: 0.78rem; font-weight: 700; }
+    .cta { display: inline-block; margin-top: 16px; font-size: 0.84rem; font-weight: 700; color: #284b3e; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">Free Vanilla JS Component · LocalCraft UI</div>
+    <h1>Dental Insurance &amp; Self-Pay Switcher</h1>
+    <p class="sub">Transparent first-visit options ($149 new-patient exam) without cold pricing tables.</p>
+    <div class="toggle" role="group" aria-label="Coverage options">
+      <button type="button" id="btn-ppo" aria-pressed="true">I have PPO insurance</button>
+      <button type="button" id="btn-plan" aria-pressed="false">I'm paying on my own</button>
+    </div>
+    <div class="panel" id="panel-box">
+      <h2 id="panel-title">Have your insurance card handy.</h2>
+      <p id="panel-body">We can check your benefits and file claims for plans including Delta Dental, Cigna, MetLife, Aetna, Premera, and Regence. Your actual coverage depends on your plan.</p>
+      <span class="badge" id="panel-badge">$149 New-Patient Exam · PPO Claim Filing</span>
+    </div>
+    <a class="cta" href="https://localcraftui.com/dental-website-template?utm_source=github&utm_medium=widget" target="_blank" rel="noopener">Explore the full Hybrid 3D Lumina Dental template -&gt;</a>
+  </div>
+  <script>
+    const MODES = {
+      ppo: {
+        title: "Have your insurance card handy.",
+        body: "We can check your benefits and file claims for plans including Delta Dental, Cigna, MetLife, Aetna, Premera, and Regence. Your actual coverage depends on your plan.",
+        badge: "$149 New-Patient Exam · PPO Claim Filing"
+      },
+      plan: {
+        title: "$34 per month with Lumina Smile",
+        body: "Membership includes two cleanings, two exams, annual digital X-rays, and emergency exams. Members also receive 20% off fillings, crowns, and whitening.",
+        badge: "$34/mo Self-Pay Plan · 20% Off Treatments"
+      }
+    };
+    const btnPpo = document.getElementById("btn-ppo");
+    const btnPlan = document.getElementById("btn-plan");
+    const titleEl = document.getElementById("panel-title");
+    const bodyEl = document.getElementById("panel-body");
+    const badgeEl = document.getElementById("panel-badge");
+    function setMode(key) {
+      const m = MODES[key];
+      btnPpo.setAttribute("aria-pressed", String(key === "ppo"));
+      btnPlan.setAttribute("aria-pressed", String(key === "plan"));
+      titleEl.textContent = m.title;
+      bodyEl.textContent = m.body;
+      badgeEl.textContent = m.badge;
+    }
+    btnPpo.addEventListener("click", () => setMode("ppo"));
+    btnPlan.addEventListener("click", () => setMode("plan"));
+  </script>
+</body>
+</html>

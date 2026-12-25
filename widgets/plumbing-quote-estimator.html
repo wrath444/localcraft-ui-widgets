@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Plumbing Quote Estimator Widget — CodePen Demo</title>
+  <style>
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f4f0e7; color: #20231f; display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+    .card { max-width: 440px; width: 100%; background: #fff; border: 1px solid #c8c0b3; border-radius: 10px; padding: 24px; box-shadow: 0 12px 30px rgba(32, 35, 31, 0.08); }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #854324; }
+    h1 { font-size: 1.35rem; margin: 6px 0 16px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin: 12px 0 4px; }
+    select { width: 100%; padding: 10px; border: 1px solid #c8c0b3; border-radius: 6px; font-size: 0.92rem; }
+    .box { margin-top: 16px; background: #101f30; color: #fff; border-radius: 8px; padding: 16px; }
+    .range { font-size: 1.65rem; font-weight: 800; color: #ffc341; margin: 4px 0; }
+    .note { font-size: 0.8rem; color: #cbd5e1; margin: 0; }
+    .cta { display: inline-block; margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: #854324; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">Free Vanilla JS Component · LocalCraft UI</div>
+    <h1>Instant Plumbing Estimate Widget</h1>
+    <label for="svc">Select Service</label>
+    <select id="svc">
+      <option value="drain">Drain Cleaning &amp; Hydro-Jetting</option>
+      <option value="heater">Tankless Water Heater Service</option>
+      <option value="repipe">Whole-Home PEX Repiping</option>
+    </select>
+    <label for="urg">Dispatch Speed</label>
+    <select id="urg">
+      <option value="standard">Standard Scheduling</option>
+      <option value="emergency">After-Hours Emergency (+20%)</option>
+    </select>
+    <div class="box">
+      <div style="font-size:0.75rem;color:#94a3b8;">Estimated Ballpark Range</div>
+      <div class="range" id="out">$145 – $320</div>
+      <p class="note" id="note">Includes main-line camera check.</p>
+    </div>
+    <a class="cta" href="https://localcraftui.com/plumbing-hvac-website-template?utm_source=github&utm_medium=widget" target="_blank" rel="noopener">See the full Hybrid 3D ApexFlow template -&gt;</a>
+  </div>
+  <script>
+    const RATES = {
+      drain: [145, 320, "Includes main-line camera check."],
+      heater: [220, 1850, "Flush tune-up starts at $220; unit swaps vary by BTU."],
+      repipe: [3800, 8500, "Typical 2–3 bath home with workmanship warranty."]
+    };
+    const svc = document.getElementById("svc");
+    const urg = document.getElementById("urg");
+    const out = document.getElementById("out");
+    const note = document.getElementById("note");
+    function update() {
+      const [min, max, text] = RATES[svc.value];
+      const mult = urg.value === "emergency" ? 1.2 : 1;
+      out.textContent = "$" + Math.round(min * mult).toLocaleString() + " – $" + Math.round(max * mult).toLocaleString();
+      note.textContent = (mult > 1 ? "Priority after-hours dispatch. " : "") + text;
+    }
+    svc.addEventListener("change", update);
+    urg.addEventListener("change", update);
+  </script>
+</body>
+</html>
